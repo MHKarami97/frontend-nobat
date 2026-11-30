@@ -6,6 +6,7 @@ import { useAuthStore } from '@/stores/auth.store';
 import { resolveImageUrl } from '@/utils/image';
 import { fromJalali, todayJalali } from '@/utils/date';
 import { dayMap } from '@/utils/mapper';
+import { applyRouteSeo } from '@/utils/seo';
 import PublicNavbar from '@/components/PublicNavbar.vue';
 import PublicFooter from '@/components/PublicFooter.vue';
 import JalaliDatePicker from '@/components/JalaliDatePicker.vue';
@@ -25,6 +26,19 @@ const bookingSuccess = ref(false);
 
 onMounted(async () => {
   shop.value = await api.get(`/api/shops/${route.params.slug}`);
+  if (shop.value?.name) {
+    const desc = shop.value.description
+      ? String(shop.value.description).slice(0, 155)
+      : `رزرو نوبت آنلاین در ${shop.value.name} (${shop.value.category_name ?? 'خدمات'}) از طریق سامانه دور‌گردون.`;
+    applyRouteSeo(
+      {
+        title: `${shop.value.name} | رزرو نوبت آنلاین در دور‌گردون`,
+        description: desc,
+        canonicalPath: `/shops/${shop.value.slug ?? route.params.slug}`,
+      },
+      route.path
+    );
+  }
   loading.value = false;
   await loadSlots();
 });

@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+Disallow: /admin/
+Disallow: /shop-panel/
+Disallow: /panel/
+Disallow: /api/
+
+Sitemap: https://dorgardoon.ir/sitemap.xml
